@@ -1,0 +1,1 @@
+"""CCTV stream management interfaces."""

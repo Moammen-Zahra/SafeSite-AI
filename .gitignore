@@ -214,6 +214,11 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Local model weights are not part of the starter repository
+models/weights/
+*.pt
+*.onnx
+
 # Marimo
 marimo/_static/
 marimo/_lsp/

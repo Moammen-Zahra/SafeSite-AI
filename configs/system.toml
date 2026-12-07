@@ -1,0 +1,5 @@
+[logging]
+level = "INFO"
+
+[runtime]
+max_cameras = 4
