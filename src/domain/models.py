@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
+import math
 from typing import Any
 
 
@@ -25,10 +26,12 @@ class Detection:
     def __post_init__(self) -> None:
         """Reject malformed boxes and confidence values at the interface edge."""
         x1, y1, x2, y2 = self.bounding_box
-        if x2 < x1 or y2 < y1:
-            raise ValueError("bounding_box coordinates must be ordered (x1, y1, x2, y2)")
-        if not 0.0 <= self.confidence <= 1.0:
-            raise ValueError("confidence must be between 0.0 and 1.0")
+        if not all(math.isfinite(value) for value in (x1, y1, x2, y2)):
+            raise ValueError("bounding_box coordinates must be finite")
+        if x2 <= x1 or y2 <= y1:
+            raise ValueError("bounding_box must have positive width and height")
+        if not math.isfinite(self.confidence) or not 0.0 <= self.confidence <= 1.0:
+            raise ValueError("confidence must be finite and between 0.0 and 1.0")
 
 
 @dataclass(frozen=True)
