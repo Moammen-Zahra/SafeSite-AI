@@ -1,0 +1,4 @@
+# Add one [cameras.<camera_id>] table for each authorized stream.
+[cameras.site_gate]
+source = 0
+enabled = false

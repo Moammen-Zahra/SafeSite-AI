@@ -1,0 +1,13 @@
+# Supply approved local model paths when implementations are added.
+[ppe]
+family = "YOLO"
+weights = ""
+confidence_threshold = 0.5
+
+[person]
+family = "YOLO"
+weights = ""
+confidence_threshold = 0.5
+
+[recognition]
+weights = ""

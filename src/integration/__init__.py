@@ -1,0 +1,1 @@
+"""AI component integration interfaces."""
